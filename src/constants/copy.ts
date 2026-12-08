@@ -238,6 +238,11 @@ export const COPY = {
     title: 'Sunny alerts.',
     subtitle: 'One email a week: what moved on the board, and whose terms changed under it.',
     placeholder: 'Your email address',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     // The two halves of the line beside the TOP BAR's field — the mockup's
     // own "Sunny alerts: new casinos and hot bonuses, once a week." Split so
