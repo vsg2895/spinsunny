@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -175,44 +175,47 @@ export default function NewsletterForm({
               pointerEvents: 'none',
             }}
           />
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full min-[26rem]:w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            // 48px in BOTH tones. `compact` means "no intro", not "small":
-            // the sibling sites shrink the field to 42px for a header pill,
-            // and 42px is under the 44px tap target.
-            // 48px in EVERY tone (46px in the bar's pill, which adds its own
-            // 5px of padding). `compact` means "no intro", not "small": the
-            // sibling sites shrink the field to 42px for a header pill, and
-            // 42px is under the 44px tap target.
-            // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
-            // The band form is `flex-col` on a phone and only becomes a row
-            // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
-            // to the MAIN axis — so in column mode it zeroed the field's
-            // HEIGHT, and the `h-12` beside it lost: the subscribe field
-            // shipped 22.5px tall on a phone, half its size and half the tap
-            // target. In row mode it is still needed, or `w-full` takes the
-            // whole line and pushes the key out. So it applies only from the
-            // width the form actually becomes a row.
-            className={
-              onBar
-                ? 'h-[42px] w-full min-w-0 flex-1 border-0 bg-transparent px-3.5 text-[14.5px] font-medium text-ink placeholder:text-muted focus:outline-none'
-                : onDark
-                  ? 'h-12 w-full min-w-0 min-[26rem]:flex-1 rounded-[12px] border-2 border-cream bg-transparent px-3.5 text-[14.5px] font-medium text-cream placeholder:text-[#b7cbc8] focus:border-accent focus:outline-none'
-                  : 'h-12 w-full min-w-0 min-[26rem]:flex-1 rounded-[14px] border-2 border-ink bg-paper px-4 text-[15px] font-medium text-ink placeholder:text-muted focus:border-brand focus:outline-none'
-            }
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper mirrors the width the field
+              carries, so the row lays out exactly as it did. */}
+          <span className="relative flex items-center min-w-0 flex-1 min-[26rem]:flex-1">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              // 48px in BOTH tones. `compact` means "no intro", not "small":
+              // the sibling sites shrink the field to 42px for a header pill,
+              // and 42px is under the 44px tap target.
+              // 48px in EVERY tone (46px in the bar's pill, which adds its own
+              // 5px of padding). `compact` means "no intro", not "small": the
+              // sibling sites shrink the field to 42px for a header pill, and
+              // 42px is under the 44px tap target.
+              // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
+              // The band form is `flex-col` on a phone and only becomes a row
+              // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
+              // to the MAIN axis — so in column mode it zeroed the field's
+              // HEIGHT, and the `h-12` beside it lost: the subscribe field
+              // shipped 22.5px tall on a phone, half its size and half the tap
+              // target. In row mode it is still needed, or `w-full` takes the
+              // whole line and pushes the key out. So it applies only from the
+              // width the form actually becomes a row.
+              className={
+                onBar
+                  ? 'h-[42px] w-full min-w-0 flex-1 border-0 bg-transparent px-3.5 text-[14.5px] font-medium text-ink placeholder:text-muted focus:outline-none'
+                  : onDark
+                    ? 'h-12 w-full min-w-0 min-[26rem]:flex-1 rounded-[12px] border-2 border-cream bg-transparent px-3.5 text-[14.5px] font-medium text-cream placeholder:text-[#b7cbc8] focus:border-accent focus:outline-none'
+                    : 'h-12 w-full min-w-0 min-[26rem]:flex-1 rounded-[14px] border-2 border-ink bg-paper px-4 text-[15px] font-medium text-ink placeholder:text-muted focus:border-brand focus:outline-none'
+              }
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
