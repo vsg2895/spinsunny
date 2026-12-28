@@ -48,13 +48,13 @@ export default function BonusGroups({ sections }: { sections: BonusSection[] }) 
             <h3 id={`bonus-${section.slug}-heading`} className="min-w-0 font-display text-[22px] text-ink sm:text-[26px]">
               <span className="[overflow-wrap:anywhere]">{section.name}</span>
               <span className="sr-only">
-                {' '}— {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
+                {' '}— showing {section.offers.length} of {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
               </span>
               {/* `font-sans` is load-bearing: this span is INSIDE the h3, so
                   without it the digit inherits Shrikhand — a reverse-contrast
                   display face whose numerals at 14px read as a stray glyph
                   rather than a number. */}
-              <span aria-hidden className="ml-2.5 align-middle font-sans text-[14px] font-extrabold text-muted tabular-nums">{section.offers_count}</span>
+              <span aria-hidden className="ml-2.5 align-middle font-sans text-[14px] font-extrabold text-muted tabular-nums">{section.offers.length} of {section.offers_count}</span>
             </h3>
             <Link
               href={`/bonuses/${section.slug}`}

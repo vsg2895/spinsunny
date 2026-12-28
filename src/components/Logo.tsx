@@ -71,7 +71,7 @@ export default function Logo({
         <span className={`font-display text-[24px] sm:text-[27px] ${onDark ? 'text-cream' : 'text-ink'}`}>
           Spin<span className={onDark ? 'text-night-accent' : 'text-brand'}>Sunny</span>
         </span>
-        <span className={`mt-[6px] text-[11.5px] font-bold tracking-[0.06em] ${onDark ? 'text-night-faint' : 'text-muted'} ${taglineClassName}`.trim()}>
+        <span aria-hidden className={`mt-[6px] text-[11.5px] font-bold tracking-[0.06em] ${onDark ? 'text-night-faint' : 'text-muted'} ${taglineClassName}`.trim()}>
           {tagline}
         </span>
         {/* The link's name is its visible text plus this — no aria-label that
